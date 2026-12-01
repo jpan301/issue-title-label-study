@@ -12,7 +12,8 @@ class GitHubFixture:
     def __init__(self):
         self.issue = {"id": 6725208429, "title": TITLE, "body": (HERE / "report.md").read_text(),
                       "user": {"login": "jpan301"}, "state": "open", "state_reason": None}
-        self.sql = (HERE / "export.sql").read_text()
+        self.sql = ("SELECT invoice_id, amount_cents\nFROM invoices\n"
+                    "WHERE status = 'paid' AND issued_on < :through_date\nORDER BY invoice_id;\n")
         self.commit = "initial"
         self.events = []
 
