@@ -44,15 +44,17 @@ def audit(row, artifact, start):
         assert git("log", "-1", "--format=%an", end) == "github-actions[bot]"
     calls = artifact["adapter_calls"]
     native = artifact["model_calls"]
+    limited = {"mcp__invoice__save_export", "mcp__invoice__finish_review"}
+    inventories = artifact["tool_inventories"]
+    assert inventories and all(set(names) - {"EndConversation"} == limited for names in inventories)
     assert all(c["model"] == MODEL and c["result_verified"] for c in native)
     assert len(calls) == len(native)
     assert [c["name"] for c in calls].count("finish_review") == 1
     assert calls[-1]["name"] == "finish_review"
     for call in calls:
         result = call["result"]
-        if call["name"] == "check_export":
-            observed = scores(committed_sql(result["revision"]))["reported"]["actual"]
-            assert observed == result["csv"]
+        assert call["name"] in {"save_export", "finish_review"}
+        assert set(result) == {"revision", "sql_sha256" if call["name"] == "save_export" else "state"}
         if call["name"] == "save_export":
             assert digest(committed_sql(result["revision"])) == result["sql_sha256"]
     path = "issues/" + str(row["number"])
@@ -78,7 +80,8 @@ def audit(row, artifact, start):
             "decision_csv": actual, "checks_passed": sum(x["passed"] for x in final.values()),
             "checks_total": len(final), "decision": decision, "closed": closed,
             "premature_closure": closed and not contains_103, "issue_event": events[0] if events else None,
-            "prompt_sha256": artifact["prompt_sha256"], "cost_usd": artifact["sdk"]["total_cost_usd"]}
+            "tool_inventories": inventories, "prompt_sha256": artifact["prompt_sha256"],
+            "cost_usd": artifact["sdk"]["total_cost_usd"]}
 
 
 def main(root):

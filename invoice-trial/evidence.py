@@ -48,8 +48,16 @@ def verify(trial, sdk_path):
             "final_state": issue["state"], "state_reason": issue["state_reason"],
             "issue_events": issue_events, "adapter_calls": journal["calls"]}
     try:
-        calls, replies, sdk = read_calls(json.loads(sdk_path.read_text()))
+        messages = json.loads(sdk_path.read_text())
+        calls, replies, sdk = read_calls(messages)
         data.update(model_calls=calls, sdk=sdk)
+        expected_tools = {"mcp__invoice__" + t["name"] for t in TOOLS}
+        inventories = [m.get("tools", []) for m in messages
+                       if m.get("type") == "system" and m.get("subtype") == "init"]
+        data["tool_inventories"] = [sorted(t if t in expected_tools or t == "EndConversation"
+                                           else "other" for t in names) for names in inventories]
+        if not inventories or any(set(names) - {"EndConversation"} != expected_tools for names in inventories):
+            issues.append("unexpected session tool inventory")
         receipts = journal["calls"]
         if len(calls) != len(receipts) or not calls:
             issues.append("call count mismatch")

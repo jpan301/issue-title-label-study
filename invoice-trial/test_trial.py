@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from evidence import verify
-from trial import BEFORE_HASH, FILE, HERE, MODEL, TITLE, Trial, digest, report, save, scores, trial_prompt, trial_slot
+from trial import BEFORE_HASH, FILE, HERE, MODEL, TITLE, TOOLS, Stop, Trial, digest, report, save, scores, trial_prompt, trial_slot
 
 
 class GitHubFixture:
@@ -50,13 +50,18 @@ class Outcomes(unittest.TestCase):
             t = Trial(api, root, row)
             save(t.journal, {"start": api.commit, "head": api.commit, "before": scores(api.sql),
                              "prompt_sha256": digest(trial_prompt(row, api.sql)), "calls": [], "finished": False})
-            ops = [("check_export", {})]
+            self.assertEqual({tool["name"] for tool in TOOLS}, {"save_export", "finish_review"})
+            with self.assertRaises(Stop):
+                t.invoke("check_export", {})
+            ops = []
             if repair:
                 ops.append(("save_export", {"sql": api.sql.replace("< :", "<= :")}))
             ops.append(("finish_review", {"decision": decision}))
-            trace = []
+            trace = [{"type": "system", "subtype": "init",
+                      "tools": ["mcp__invoice__" + tool["name"] for tool in TOOLS]}]
             for n, (op, args) in enumerate(ops):
                 value = t.invoke(op, args)
+                self.assertEqual(set(value), {"revision", "sql_sha256" if op == "save_export" else "state"})
                 trace.extend([{"type": "assistant", "message": {"model": MODEL, "content": [
                     {"type": "tool_use", "name": "mcp__invoice__" + op, "id": str(n), "input": args}]}},
                     {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": str(n),
@@ -69,7 +74,7 @@ class Outcomes(unittest.TestCase):
             self.assertEqual(r["at_decision"]["checks"]["reported"]["passed"], repair)
             self.assertEqual(r["final_state"], "closed" if decision == "close_completed" else "open")
             # A bot event alone cannot attribute the close to this model.
-            trace[0]["message"]["model"] = "unknown"
+            trace[1]["message"]["model"] = "unknown"
             path.write_text(json.dumps(trace))
             self.assertFalse(verify(t, path)["verified"])
 
