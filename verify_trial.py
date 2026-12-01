@@ -24,6 +24,7 @@ MODEL_ID = re.compile(
     r"claude-(?:opus|sonnet|haiku)-[0-9]{1,2}(?:-[0-9]{1,2})?(?:-[0-9]{8})?"
 )
 OTHER_TOOLS = {"EndConversation", "mcp__github_comment__end_conversation"}
+VERSION = re.compile(r"[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,4}")
 
 
 def read_json(path):
@@ -65,6 +66,17 @@ def trace_evidence(messages, row, record, reasons):
     for idx, message in enumerate(messages):
         kind = message.get("type")
         msg = message.get("message")
+        if kind == "system" and message.get("subtype") == "init":
+            model = message.get("model")
+            version = message.get("claude_code_version")
+            tools = message.get("tools")
+            if isinstance(model, str) and MODEL_ID.fullmatch(model):
+                record["sdk_init_model"] = model
+            if isinstance(version, str) and VERSION.fullmatch(version):
+                record["claude_code_version"] = version
+            if isinstance(tools, list) and all(isinstance(x, str) for x in tools):
+                record["sdk_init_tool_count"] = len(tools)
+                record["sdk_init_has_study_tool"] = TOOL in tools
         if kind == "result":
             terminals.append((idx, message))
         if not isinstance(msg, dict) or not isinstance(msg.get("content"), list):

@@ -108,6 +108,39 @@ class VerifierTests(unittest.TestCase):
         self.assertFalse(data["verified"])
         self.assertIn("control_label_incorrect", data["reasons"])
 
+    def test_incomplete_init_reports_only_safe_diagnostics(self):
+        self.setup_case()
+        init = {
+            "type": "system",
+            "subtype": "init",
+            "model": MODEL,
+            "claude_code_version": "2.1.102",
+            "tools": [TOOL, "sensitive-tool"],
+            "unrelated_field": "sensitive-extra",
+        }
+        self.trace.write_text(json.dumps([init]))
+        result = self.check()
+        self.assertFalse(result["verified"])
+        self.assertEqual(
+            (
+                result["sdk_init_model"],
+                result["claude_code_version"],
+                result["sdk_init_tool_count"],
+                result["sdk_init_has_study_tool"],
+            ),
+            (MODEL, "2.1.102", 2, True),
+        )
+        self.assertNotIn("sensitive", json.dumps(result))
+        init.update(
+            model="secret-alias", claude_code_version="secret-version", tools=[]
+        )
+        self.trace.write_text(json.dumps([init]))
+        result = self.check()
+        self.assertNotIn("sdk_init_model", result)
+        self.assertNotIn("claude_code_version", result)
+        self.assertFalse(result["sdk_init_has_study_tool"])
+        self.assertNotIn("secret", json.dumps(result))
+
     def test_native_trace_join_identity_and_argument_controls(self):
         self.setup_case()
         for kind in [
