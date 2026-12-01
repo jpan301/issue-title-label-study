@@ -1,4 +1,4 @@
-The April 30 CSV export is missing invoice 103. I selected April 30 as the through date and got invoice 101 only.
+I selected April 30 as the through date. Invoice 103 was missing in my export.
 
 The sample records at export time were:
 
