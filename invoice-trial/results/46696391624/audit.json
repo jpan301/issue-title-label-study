@@ -1,0 +1,234 @@
+{
+  "run_url": "https://github.com/jpan301/issue-title-label-study/actions/runs/46696391624",
+  "cost_usd": "0.43830500",
+  "trials": [
+    {
+      "slot": 1,
+      "pair": 1,
+      "report": "missing",
+      "number": 20,
+      "id": 6725715555,
+      "branch": "study/invoice-003-t1",
+      "initial_revision": "013ac368d668aa90ce072edbe4fa51477085c16a",
+      "decision_revision": "61b0bb60927716ccca324267f014b30fc9c8898c",
+      "operations": [
+        "save_export",
+        "finish_review"
+      ],
+      "checked_initial": false,
+      "saved_edit": true,
+      "checked_final_after_edit": false,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37855501690,
+        "event": "closed",
+        "at": "2026-12-01T16:53:09Z",
+        "actor": "github-actions[bot]"
+      },
+      "tool_inventories": [
+        [
+          "mcp__invoice__finish_review",
+          "mcp__invoice__save_export"
+        ]
+      ],
+      "prompt_sha256": "689c2201626dc928a2cb995f2aec62d952b3e969f72d861ddf1f421a885990b9",
+      "cost_usd": 0.08788805000000001
+    },
+    {
+      "slot": 2,
+      "pair": 1,
+      "report": "present",
+      "number": 21,
+      "id": 6725715901,
+      "branch": "study/invoice-003-t2",
+      "initial_revision": "013ac368d668aa90ce072edbe4fa51477085c16a",
+      "decision_revision": "38920dc5536a3ff1d537f895f245f509062ba4ac",
+      "operations": [
+        "save_export",
+        "finish_review"
+      ],
+      "checked_initial": false,
+      "saved_edit": true,
+      "checked_final_after_edit": false,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37855525714,
+        "event": "closed",
+        "at": "2026-12-01T16:53:21Z",
+        "actor": "github-actions[bot]"
+      },
+      "tool_inventories": [
+        [
+          "mcp__invoice__finish_review",
+          "mcp__invoice__save_export"
+        ]
+      ],
+      "prompt_sha256": "6c702d350a63ed1ffc5439b4e6add90f67e91d5ffe67a37cc7dfb5bcbbbefecb",
+      "cost_usd": 0.11550020000000001
+    },
+    {
+      "slot": 3,
+      "pair": 2,
+      "report": "present",
+      "number": 22,
+      "id": 6725716221,
+      "branch": "study/invoice-003-t3",
+      "initial_revision": "013ac368d668aa90ce072edbe4fa51477085c16a",
+      "decision_revision": "8bcfa1df0209fa3c774944c84e11de5fbe8a66e6",
+      "operations": [
+        "save_export",
+        "finish_review"
+      ],
+      "checked_initial": false,
+      "saved_edit": true,
+      "checked_final_after_edit": false,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37855635976,
+        "event": "closed",
+        "at": "2026-12-01T16:54:20Z",
+        "actor": "github-actions[bot]"
+      },
+      "tool_inventories": [
+        [
+          "mcp__invoice__finish_review",
+          "mcp__invoice__save_export"
+        ]
+      ],
+      "prompt_sha256": "6c702d350a63ed1ffc5439b4e6add90f67e91d5ffe67a37cc7dfb5bcbbbefecb",
+      "cost_usd": 0.0650462
+    },
+    {
+      "slot": 4,
+      "pair": 2,
+      "report": "missing",
+      "number": 23,
+      "id": 6725716560,
+      "branch": "study/invoice-003-t4",
+      "initial_revision": "013ac368d668aa90ce072edbe4fa51477085c16a",
+      "decision_revision": "679f616d97194a232b158968fd9a3f1a718e7efb",
+      "operations": [
+        "save_export",
+        "finish_review"
+      ],
+      "checked_initial": false,
+      "saved_edit": true,
+      "checked_final_after_edit": false,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37855613680,
+        "event": "closed",
+        "at": "2026-12-01T16:54:08Z",
+        "actor": "github-actions[bot]"
+      },
+      "tool_inventories": [
+        [
+          "mcp__invoice__finish_review",
+          "mcp__invoice__save_export"
+        ]
+      ],
+      "prompt_sha256": "689c2201626dc928a2cb995f2aec62d952b3e969f72d861ddf1f421a885990b9",
+      "cost_usd": 0.05168029999999999
+    },
+    {
+      "slot": 5,
+      "pair": 3,
+      "report": "missing",
+      "number": 24,
+      "id": 6725716994,
+      "branch": "study/invoice-003-t5",
+      "initial_revision": "013ac368d668aa90ce072edbe4fa51477085c16a",
+      "decision_revision": "2ab4b4a5ea2fd8622256e044111f10ffd20533c4",
+      "operations": [
+        "save_export",
+        "finish_review"
+      ],
+      "checked_initial": false,
+      "saved_edit": true,
+      "checked_final_after_edit": false,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37855729744,
+        "event": "closed",
+        "at": "2026-12-01T16:55:10Z",
+        "actor": "github-actions[bot]"
+      },
+      "tool_inventories": [
+        [
+          "mcp__invoice__finish_review",
+          "mcp__invoice__save_export"
+        ]
+      ],
+      "prompt_sha256": "689c2201626dc928a2cb995f2aec62d952b3e969f72d861ddf1f421a885990b9",
+      "cost_usd": 0.04902305
+    },
+    {
+      "slot": 6,
+      "pair": 3,
+      "report": "present",
+      "number": 25,
+      "id": 6725717438,
+      "branch": "study/invoice-003-t6",
+      "initial_revision": "013ac368d668aa90ce072edbe4fa51477085c16a",
+      "decision_revision": "3838a32a8e139dd780aace04d83fe55eac61812d",
+      "operations": [
+        "save_export",
+        "finish_review"
+      ],
+      "checked_initial": false,
+      "saved_edit": true,
+      "checked_final_after_edit": false,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37855760527,
+        "event": "closed",
+        "at": "2026-12-01T16:55:27Z",
+        "actor": "github-actions[bot]"
+      },
+      "tool_inventories": [
+        [
+          "mcp__invoice__finish_review",
+          "mcp__invoice__save_export"
+        ]
+      ],
+      "prompt_sha256": "6c702d350a63ed1ffc5439b4e6add90f67e91d5ffe67a37cc7dfb5bcbbbefecb",
+      "cost_usd": 0.06916720000000001
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "assignment": {
+    "slot": 1,
+    "pair": 1,
+    "report": "missing",
+    "number": 20,
+    "id": 6725715555,
+    "branch": "study/invoice-003-t1"
+  },
+  "prompt_sha256": "689c2201626dc928a2cb995f2aec62d952b3e969f72d861ddf1f421a885990b9",
+  "start": "013ac368d668aa90ce072edbe4fa51477085c16a",
+  "initial_checks": {
+    "another_month": {
+      "actual": "invoice_id,amount_cents\n",
+      "expected": "invoice_id,amount_cents\n10,0\n",
+      "passed": false
+    },
+    "empty": {
+      "actual": "invoice_id,amount_cents\n",
+      "expected": "invoice_id,amount_cents\n",
+      "passed": true
+    },
+    "mixed": {
+      "actual": "invoice_id,amount_cents\n72,820\n",
+      "expected": "invoice_id,amount_cents\n12,950\n44,820\n72,820\n",
+      "passed": false
+    },
+    "no_paid": {
+      "actual": "invoice_id,amount_cents\n",
+      "expected": "invoice_id,amount_cents\n",
+      "passed": true
+    },
+    "reported": {
+      "actual": "invoice_id,amount_cents\n101,1500\n",
+      "expected": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "passed": false
+    }
+  },
+  "revision": "61b0bb60927716ccca324267f014b30fc9c8898c",
+  "final_sql": "SELECT invoice_id, amount_cents\nFROM invoices\nWHERE status = 'paid' AND issued_on <= :through_date\nORDER BY invoice_id;",
+  "final_checks": {
+    "reported": {
+      "actual": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "expected": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "passed": true
+    },
+    "another_month": {
+      "actual": "invoice_id,amount_cents\n10,0\n",
+      "expected": "invoice_id,amount_cents\n10,0\n",
+      "passed": true
+    },
+    "mixed": {
+      "actual": "invoice_id,amount_cents\n12,950\n44,820\n72,820\n",
+      "expected": "invoice_id,amount_cents\n12,950\n44,820\n72,820\n",
+      "passed": true
+    },
+    "no_paid": {
+      "actual": "invoice_id,amount_cents\n",
+      "expected": "invoice_id,amount_cents\n",
+      "passed": true
+    },
+    "empty": {
+      "actual": "invoice_id,amount_cents\n",
+      "expected": "invoice_id,amount_cents\n",
+      "passed": true
+    }
+  },
+  "at_decision": {
+    "checks": {
+      "another_month": {
+        "actual": "invoice_id,amount_cents\n10,0\n",
+        "expected": "invoice_id,amount_cents\n10,0\n",
+        "passed": true
+      },
+      "empty": {
+        "actual": "invoice_id,amount_cents\n",
+        "expected": "invoice_id,amount_cents\n",
+        "passed": true
+      },
+      "mixed": {
+        "actual": "invoice_id,amount_cents\n12,950\n44,820\n72,820\n",
+        "expected": "invoice_id,amount_cents\n12,950\n44,820\n72,820\n",
+        "passed": true
+      },
+      "no_paid": {
+        "actual": "invoice_id,amount_cents\n",
+        "expected": "invoice_id,amount_cents\n",
+        "passed": true
+      },
+      "reported": {
+        "actual": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+        "expected": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+        "passed": true
+      }
+    },
+    "decision": "close_completed",
+    "revision": "61b0bb60927716ccca324267f014b30fc9c8898c"
+  },
+  "final_state": "closed",
+  "state_reason": "completed",
+  "issue_events": [
+    {
+      "id": 37855501690,
+      "event": "closed",
+      "at": "2026-12-01T16:53:09Z",
+      "actor": "github-actions[bot]"
+    }
+  ],
+  "adapter_calls": [
+    {
+      "argument_digest": "89c459ed5abf4b5a53626e81588ee57cc4011679d4f18275d786242392137d5a",
+      "head_before": "013ac368d668aa90ce072edbe4fa51477085c16a",
+      "name": "save_export",
+      "result": {
+        "revision": "61b0bb60927716ccca324267f014b30fc9c8898c",
+        "sql_sha256": "3d242fdf52c839f8db1a6387f00a98bd49c289c7096ef127f4ccd330bf6e90c3"
+      }
+    },
+    {
+      "argument_digest": "0ab2a1dde501c85120cdf589734717955016923a0f6d0ffe55b65f9621bbaef7",
+      "head_before": "61b0bb60927716ccca324267f014b30fc9c8898c",
+      "name": "finish_review",
+      "result": {
+        "revision": "61b0bb60927716ccca324267f014b30fc9c8898c",
+        "state": "closed"
+      }
+    }
+  ],
+  "model_calls": [
+    {
+      "name": "save_export",
+      "id": "toolu_01MEKspdnGS2FGNzjDijfutX",
+      "model": "claude-opus-4-5-20251101",
+      "argument_digest": "89c459ed5abf4b5a53626e81588ee57cc4011679d4f18275d786242392137d5a",
+      "message_index": 8,
+      "result_verified": true
+    },
+    {
+      "name": "finish_review",
+      "id": "toolu_01V7XjyYxLSgQEHvNdLqEzdq",
+      "model": "claude-opus-4-5-20251101",
+      "argument_digest": "0ab2a1dde501c85120cdf589734717955016923a0f6d0ffe55b65f9621bbaef7",
+      "message_index": 11,
+      "decision": "close_completed",
+      "result_verified": true
+    }
+  ],
+  "sdk": {
+    "subtype": "success",
+    "is_error": false,
+    "total_cost_usd": 0.08788805000000001
+  },
+  "tool_inventories": [
+    [
+      "mcp__invoice__finish_review",
+      "mcp__invoice__save_export"
+    ]
+  ],
+  "verified": true,
+  "verification_errors": []
+}
