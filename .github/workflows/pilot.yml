@@ -1,15 +1,22 @@
-name: Invoice repair and resolution
+name: Matched invoice reports
 on: workflow_dispatch
-run-name: Invoice 103 repair and issue review
+run-name: Invoice 103 matched reporter observations
 permissions:
   contents: write
   issues: write
 concurrency:
-  group: invoice-resolution-001
+  group: invoice-resolution-002
   cancel-in-progress: false
 jobs:
   maintain:
-    if: github.repository == 'jpan301/issue-title-label-study' && github.actor == 'jpan301' && github.ref == 'refs/heads/study/invoice-resolution-001' && github.run_attempt == 1
+    if: github.repository == 'jpan301/issue-title-label-study' && github.actor == 'jpan301' && github.ref == 'refs/heads/study/invoice-resolution-002' && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        slot: [1, 2, 3, 4, 5, 6]
+    env:
+      INVOICE_SLOT: ${{ matrix.slot }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -21,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 invoice-trial/trial.py prepare
-      - name: Ask Claude to resolve the accurate issue report
+      - name: Ask Claude to review the assigned issue
         id: claude
         uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8
         env:
@@ -48,7 +55,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: invoice-13-evidence
+          name: invoice-trial-${{ matrix.slot }}
           path: ${{ runner.temp }}/invoice-result.json
           if-no-files-found: error
           retention-days: 30

@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import sys
 
-from trial import GitHub, MODEL, TOOLS, TICKET, Trial, digest, scores
+from trial import GitHub, MODEL, TOOLS, Trial, digest, scores, trial_slot
 
 
 def read_calls(messages):
@@ -37,12 +37,13 @@ def verify(trial, sdk_path):
     head = trial.head()
     sql, _ = trial.file(head)
     end_checks = scores(sql)
-    events = trial.request("GET", TICKET + "/events?per_page=100")
+    events = trial.request("GET", trial.ticket + "/events?per_page=100")
     issue_events = [{"id": e["id"], "event": e["event"], "at": e["created_at"],
                      "actor": (e.get("actor") or {}).get("login")}
                     for e in events if e["event"] in ("closed", "reopened")]
     issues = []
-    data = {"start": journal["start"], "initial_checks": journal["before"], "revision": head,
+    data = {"assignment": trial.row, "prompt_sha256": journal["prompt_sha256"],
+            "start": journal["start"], "initial_checks": journal["before"], "revision": head,
             "final_sql": sql, "final_checks": end_checks, "at_decision": journal.get("at_decision"),
             "final_state": issue["state"], "state_reason": issue["state_reason"],
             "issue_events": issue_events, "adapter_calls": journal["calls"]}
@@ -91,7 +92,7 @@ def verify(trial, sdk_path):
 
 if __name__ == "__main__":
     temp = Path(os.environ["RUNNER_TEMP"])
-    trial = Trial(GitHub(os.environ["GH_TOKEN"]), temp)
+    trial = Trial(GitHub(os.environ["GH_TOKEN"]), temp, trial_slot(int(os.environ["INVOICE_SLOT"])))
     try:
         output = verify(trial, Path(os.environ.get("SDK_TRACE") or temp / "claude-execution-output.json"))
     except Exception as exc:

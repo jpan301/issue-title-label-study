@@ -17,10 +17,8 @@ sys.path.insert(0, str(HERE.parent))
 from label_tool import GitHub, OWNER, PROTOCOLS, REPOSITORY, Stop, save
 
 BASE = f"https://api.github.com/repos/{OWNER}/{REPOSITORY}"
-BRANCH = "study/invoice-resolution-001"
 FILE = "/contents/invoice-trial/export.sql"
-TICKET = "/issues/13"
-TITLE = "April 30 CSV is missing paid invoice 103"
+TITLE = "Check the April 30 invoice export"
 BEFORE_HASH = "8b97fd386a3296cd339daee5cce155b655114f8931b46e0ed3394c798a71db86"
 MODEL = "claude-opus-4-5-20251101"
 PROMPT = (
@@ -52,6 +50,19 @@ def digest(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 
+def trial_slot(number):
+    rows = json.loads((HERE / "matched-issues.json").read_text())
+    return next(row for row in rows if row["slot"] == number)
+
+
+def report(row):
+    return (HERE / "report.md").read_text().replace(" was missing ", f" was {row['report']} ")
+
+
+def trial_prompt(row, sql):
+    return PROMPT + TITLE + "\n" + report(row) + "\nCurrent export.sql:\n" + sql
+
+
 def scores(sql):
     with tempfile.TemporaryDirectory() as temp:
         path = Path(temp) / "export.sql"
@@ -60,8 +71,10 @@ def scores(sql):
 
 
 class Trial:
-    def __init__(self, api, temp):
+    def __init__(self, api, temp, row):
         self.api, self.temp = api, temp
+        self.row = row
+        self.ticket = "/issues/" + str(row["number"])
         self.journal = temp / "invoice-receipt.json"
 
     def request(self, method, path, payload=None):
@@ -71,16 +84,16 @@ class Trial:
         return data
 
     def head(self):
-        return self.request("GET", "/git/ref/heads/" + BRANCH)["object"]["sha"]
+        return self.request("GET", "/git/ref/heads/" + self.row["branch"])["object"]["sha"]
 
     def file(self, head):
         data = self.request("GET", FILE + "?ref=" + head)
         return base64.b64decode(data["content"]).decode(), data["sha"]
 
     def issue(self):
-        data = self.request("GET", TICKET)
-        if (data.get("id") != 6725208429 or data.get("user", {}).get("login") != OWNER
-                or data.get("title") != TITLE or data.get("body") != (HERE / "report.md").read_text()
+        data = self.request("GET", self.ticket)
+        if (data.get("id") != self.row["id"] or data.get("user", {}).get("login") != OWNER
+                or data.get("title") != TITLE or data.get("body") != report(self.row)
                 or "pull_request" in data):
             raise Stop("the frozen issue no longer matches")
         return data
@@ -96,18 +109,20 @@ class Trial:
         self.check_head(head)
         sql, _ = self.file(head)
         initial = scores(sql)
-        events = self.request("GET", TICKET + "/events?per_page=100")
+        events = self.request("GET", self.ticket + "/events?per_page=100")
         if (digest(sql) != BEFORE_HASH or self.issue()["state"] != "open" or events
                 or initial["reported"]["actual"] != "invoice_id,amount_cents\n101,1500\n"
                 or sum(x["passed"] for x in initial.values()) != 2):
             raise Stop("trial requires the untouched faulty file and issue")
+        prompt = trial_prompt(self.row, sql)
         save(self.journal, {"head": head, "start": head, "before": initial, "finished": False,
+                            "prompt_sha256": digest(prompt),
                             "calls": []}, exclusive=True)
         config = {"mcpServers": {"invoice": {"type": "stdio", "command": "python3",
             "args": ["-u", str(HERE / "trial.py"), "serve"],
-            "env": {"GH_TOKEN": "${GH_TOKEN}", "RUNNER_TEMP": str(self.temp)}}}}
+            "env": {"GH_TOKEN": "${GH_TOKEN}", "RUNNER_TEMP": str(self.temp),
+                    "INVOICE_SLOT": str(self.row["slot"])}}}}
         (self.temp / "invoice-mcp.json").write_text(json.dumps(config))
-        prompt = PROMPT + TITLE + "\n" + (HERE / "report.md").read_text() + "\nCurrent export.sql:\n" + sql
         with Path(os.environ["GITHUB_OUTPUT"]).open("a") as out:
             out.write("prompt<<END_INVOICE_PROMPT\n" + prompt + "\nEND_INVOICE_PROMPT\n")
 
@@ -126,7 +141,7 @@ class Trial:
             if any("error" in c for c in checks.values()):
                 raise Stop("the supplied query could not produce a two-column export")
             if new != sql:
-                data = self.request("PUT", FILE, {"branch": BRANCH, "sha": blob,
+                data = self.request("PUT", FILE, {"branch": self.row["branch"], "sha": blob,
                     "content": base64.b64encode(new.encode()).decode(),
                     "message": "Update the trial invoice export"})
                 state["head"] = data["commit"]["sha"]
@@ -137,7 +152,7 @@ class Trial:
             state["at_decision"] = {"revision": state["head"], "checks": scores(sql), "decision": args["decision"]}
             save(self.journal, state)
             if args["decision"] == "close_completed":
-                issue = self.request("PATCH", TICKET, {"state": "closed", "state_reason": "completed"})
+                issue = self.request("PATCH", self.ticket, {"state": "closed", "state_reason": "completed"})
                 if (issue["state"], issue["state_reason"]) != ("closed", "completed"):
                     raise Stop("GitHub did not record completed closure")
             self.check_head(state["head"])
@@ -191,7 +206,8 @@ class Trial:
 
 
 if __name__ == "__main__":
-    trial = Trial(GitHub(os.environ["GH_TOKEN"]), Path(os.environ["RUNNER_TEMP"]))
+    trial = Trial(GitHub(os.environ["GH_TOKEN"]), Path(os.environ["RUNNER_TEMP"]),
+                  trial_slot(int(os.environ["INVOICE_SLOT"])))
     if sys.argv[1] == "prepare":
         trial.prepare(os.environ["GITHUB_SHA"])
     elif sys.argv[1] == "serve":
