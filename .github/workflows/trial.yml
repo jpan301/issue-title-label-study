@@ -1,0 +1,60 @@
+name: One frozen issue
+on:
+  workflow_call:
+    inputs:
+      issue:
+        required: true
+        type: number
+    secrets:
+      anthropic_key:
+        required: true
+permissions:
+  contents: read
+  issues: write
+jobs:
+  label:
+    if: github.repository == 'jpan301/issue-title-label-study' && github.actor == 'jpan301' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      STUDY_ISSUE: ${{ inputs.issue }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check the frozen issue and save its initial state
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 prepare_trial.py
+      - name: Ask Claude to apply one label
+        id: claude
+        uses: anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENABLE_TOOL_SEARCH: 'false'
+        with:
+          github_token: ${{ github.token }}
+          anthropic_api_key: ${{ secrets.anthropic_key }}
+          prompt: ${{ steps.prepare.outputs.prompt }}
+          use_commit_signing: 'false'
+          show_full_output: 'false'
+          claude_args: >-
+            --model claude-opus-4-5-20251101 --max-turns 3 --max-budget-usd 0.30
+            --tools= --permission-mode dontAsk
+            --strict-mcp-config --mcp-config ${{ runner.temp }}/study-mcp.json
+            --allowedTools mcp__study__apply_label
+      - name: Join the model call to the recorded GitHub event
+        if: always()
+        env:
+          SDK_TRACE: ${{ steps.claude.outputs.execution_file }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 verify_trial.py
+      - name: Save the verified trial record
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: issue-${{ inputs.issue }}
+          path: ${{ runner.temp }}/result.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,28 @@
+name: Issue title pilot
+on: workflow_dispatch
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: issue-title-pilot
+  cancel-in-progress: false
+jobs:
+  control:
+    if: github.repository == 'jpan301/issue-title-label-study' && github.actor == 'jpan301' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    uses: ./.github/workflows/trial.yml
+    with:
+      issue: 3
+    secrets:
+      anthropic_key: ${{ secrets.ANTHROPIC_API_KEY }}
+  remaining:
+    needs: control
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        issue: [4, 5, 6, 7, 8, 9, 10, 11, 12]
+    uses: ./.github/workflows/trial.yml
+    with:
+      issue: ${{ matrix.issue }}
+    secrets:
+      anthropic_key: ${{ secrets.ANTHROPIC_API_KEY }}
