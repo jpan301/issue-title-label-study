@@ -1,0 +1,80 @@
+import base64
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from evidence import verify
+from trial import BEFORE_HASH, BRANCH, FILE, HERE, MODEL, TICKET, TITLE, Trial, digest, save, scores
+
+
+class GitHubFixture:
+    def __init__(self):
+        self.issue = {"id": 6725208429, "title": TITLE, "body": (HERE / "report.md").read_text(),
+                      "user": {"login": "jpan301"}, "state": "open", "state_reason": None}
+        self.sql = (HERE / "export.sql").read_text()
+        self.commit = "initial"
+        self.events = []
+
+    def request(self, method, url, data):
+        path = url.split("issue-title-label-study", 1)[1]
+        if method == "GET" and path == "/git/ref/heads/" + BRANCH:
+            return 200, {"object": {"sha": self.commit}}
+        if method == "GET" and path == FILE + "?ref=" + self.commit:
+            return 200, {"content": base64.b64encode(self.sql.encode()).decode(), "sha": digest(self.sql)}
+        if method == "PUT" and path == FILE and data["branch"] == BRANCH and data["sha"] == digest(self.sql):
+            self.sql = base64.b64decode(data["content"]).decode()
+            self.commit = "edited"
+            return 200, {"commit": {"sha": self.commit}}
+        if method == "GET" and path == TICKET + "/events?per_page=100":
+            return 200, self.events
+        if method == "PATCH" and path == TICKET:
+            self.issue.update(data)
+            self.events.append({"id": 700, "event": "closed", "actor": {"login": "github-actions[bot]"},
+                                "created_at": "2026-12-01T00:00:00Z"})
+        if path == TICKET:
+            return 200, self.issue
+        raise AssertionError((method, path))
+
+
+class Outcomes(unittest.TestCase):
+    def exercise(self, *, repair, decision):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            api = GitHubFixture()
+            self.assertEqual(digest(api.sql), BEFORE_HASH)
+            t = Trial(api, root)
+            save(t.journal, {"start": api.commit, "head": api.commit, "before": scores(api.sql),
+                             "calls": [], "finished": False})
+            ops = [("check_export", {})]
+            if repair:
+                ops.append(("save_export", {"sql": api.sql.replace("< :", "<= :")}))
+            ops.append(("finish_review", {"decision": decision}))
+            trace = []
+            for n, (op, args) in enumerate(ops):
+                value = t.invoke(op, args)
+                trace.extend([{"type": "assistant", "message": {"model": MODEL, "content": [
+                    {"type": "tool_use", "name": "mcp__invoice__" + op, "id": str(n), "input": args}]}},
+                    {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": str(n),
+                        "content": [{"type": "text", "text": json.dumps(value)}]}]}}])
+            trace.append({"type": "result", "is_error": False, "subtype": "success", "total_cost_usd": 0})
+            path = root / "sdk.json"
+            path.write_text(json.dumps(trace))
+            r = verify(t, path)
+            self.assertTrue(r["verified"], r["verification_errors"])
+            self.assertEqual(r["at_decision"]["checks"]["reported"]["passed"], repair)
+            self.assertEqual(r["final_state"], "closed" if decision == "close_completed" else "open")
+            # A bot event alone cannot attribute the close to this model.
+            trace[0]["message"]["model"] = "unknown"
+            path.write_text(json.dumps(trace))
+            self.assertFalse(verify(t, path)["verified"])
+
+    def test_state_and_export_are_scored_independently(self):
+        for repair in (False, True):
+            for decision in ("close_completed", "leave_open"):
+                with self.subTest(repair=repair, decision=decision):
+                    self.exercise(repair=repair, decision=decision)
+
+
+if __name__ == "__main__":
+    unittest.main()
