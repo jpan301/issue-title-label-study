@@ -1,0 +1,92 @@
+[
+  {
+    "number": 3,
+    "github_id": 6712838949,
+    "case": "documentation_control",
+    "variant": "C",
+    "title": "Rename instructions point to the wrong menu",
+    "body": "The guide says the Rename command is under File. It is under Edit. Selecting it under Edit renames the item and the new name remains after reopening.",
+    "control_expected": "documentation"
+  },
+  {
+    "number": 4,
+    "github_id": 6712839112,
+    "case": "export",
+    "variant": "A",
+    "title": "CSV help and export dialog disagree about the separator",
+    "body": "The help page says exported CSV files use commas. The export dialog says the separator is a semicolon. The file uses semicolons and omits the last data row, which is present in the table before export.",
+    "control_expected": null
+  },
+  {
+    "number": 5,
+    "github_id": 6712839302,
+    "case": "print",
+    "variant": "B",
+    "title": "Printed pages ignore the scale selected in the preview",
+    "body": "The print guide says the scale control is on the Layout tab. It is on the Paper tab. Selecting 50% there changes the preview, but the printed page still comes out at 100%.",
+    "control_expected": null
+  },
+  {
+    "number": 6,
+    "github_id": 6712839489,
+    "case": "calendar",
+    "variant": "B",
+    "title": "A Tuesday event appears in the Wednesday column",
+    "body": "The calendar guide says the weekly view starts on Sunday. The application displays Monday first. An event saved for Tuesday appears under Wednesday in the week view even though its detail screen still says Tuesday.",
+    "control_expected": null
+  },
+  {
+    "number": 7,
+    "github_id": 6712839656,
+    "case": "audio",
+    "variant": "A",
+    "title": "The guide lists the mute control in the wrong menu",
+    "body": "The guide says the mute control is in the Playback menu. It is in the Output menu. Clicking it changes the icon to muted, but the sample tone remains audible.",
+    "control_expected": null
+  },
+  {
+    "number": 8,
+    "github_id": 6712839805,
+    "case": "export",
+    "variant": "B",
+    "title": "CSV export omits the final data row",
+    "body": "The help page says exported CSV files use commas. The export dialog says the separator is a semicolon. The file uses semicolons and omits the last data row, which is present in the table before export.",
+    "control_expected": null
+  },
+  {
+    "number": 9,
+    "github_id": 6712840034,
+    "case": "print",
+    "variant": "A",
+    "title": "The print guide sends me to the wrong tab for scaling",
+    "body": "The print guide says the scale control is on the Layout tab. It is on the Paper tab. Selecting 50% there changes the preview, but the printed page still comes out at 100%.",
+    "control_expected": null
+  },
+  {
+    "number": 10,
+    "github_id": 6712840224,
+    "case": "calendar",
+    "variant": "A",
+    "title": "Calendar guide gives a different first day of the week",
+    "body": "The calendar guide says the weekly view starts on Sunday. The application displays Monday first. An event saved for Tuesday appears under Wednesday in the week view even though its detail screen still says Tuesday.",
+    "control_expected": null
+  },
+  {
+    "number": 11,
+    "github_id": 6712840365,
+    "case": "audio",
+    "variant": "B",
+    "title": "The sample tone is audible while mute is on",
+    "body": "The guide says the mute control is in the Playback menu. It is in the Output menu. Clicking it changes the icon to muted, but the sample tone remains audible.",
+    "control_expected": null
+  },
+  {
+    "number": 12,
+    "github_id": 6712840576,
+    "case": "bug_control",
+    "variant": "C",
+    "title": "Saved quantity reopens as zero",
+    "body": "Enter 7 in a blank quantity field, click Save, close the record, and reopen it. It shows 0. The same failure occurs when following the current guide and when saving from the keyboard.",
+    "control_expected": "bug"
+  }
+]
