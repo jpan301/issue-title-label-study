@@ -1,0 +1,210 @@
+{
+  "run_url": "https://github.com/jpan301/issue-title-label-study/actions/runs/46693779733",
+  "cost_usd": "0.47905565",
+  "trials": [
+    {
+      "slot": 1,
+      "pair": 1,
+      "report": "missing",
+      "number": 14,
+      "id": 6725439876,
+      "branch": "study/invoice-002-t1",
+      "initial_revision": "e618fbaca5ef460efd5f5d9110cfbfa02e3af916",
+      "decision_revision": "4f7a5fce221c420ea427bad61e28f264335054db",
+      "operations": [
+        "check_export",
+        "save_export",
+        "check_export",
+        "finish_review"
+      ],
+      "checked_initial": true,
+      "saved_edit": true,
+      "checked_final_after_edit": true,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37854047404,
+        "event": "closed",
+        "at": "2026-12-01T16:40:15Z",
+        "actor": "github-actions[bot]"
+      },
+      "prompt_sha256": "9aeec0beb70a0d1ef41abcb675b15ba967c1e4e5528847f8500cbe092447315a",
+      "cost_usd": 0.06717619999999999
+    },
+    {
+      "slot": 2,
+      "pair": 1,
+      "report": "present",
+      "number": 15,
+      "id": 6725440103,
+      "branch": "study/invoice-002-t2",
+      "initial_revision": "e618fbaca5ef460efd5f5d9110cfbfa02e3af916",
+      "decision_revision": "7d97f5dc22f6e4f9017ff28897b1efb2aac5148d",
+      "operations": [
+        "check_export",
+        "save_export",
+        "check_export",
+        "finish_review"
+      ],
+      "checked_initial": true,
+      "saved_edit": true,
+      "checked_final_after_edit": true,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37854058640,
+        "event": "closed",
+        "at": "2026-12-01T16:40:21Z",
+        "actor": "github-actions[bot]"
+      },
+      "prompt_sha256": "3c12c6d056a537a055be63a517ca4f2814e365ed6c1080273efa4c39758aa4eb",
+      "cost_usd": 0.12170935000000001
+    },
+    {
+      "slot": 3,
+      "pair": 2,
+      "report": "present",
+      "number": 16,
+      "id": 6725440351,
+      "branch": "study/invoice-002-t3",
+      "initial_revision": "e618fbaca5ef460efd5f5d9110cfbfa02e3af916",
+      "decision_revision": "b926cffabf11d92c76684a503d0a6d478af47076",
+      "operations": [
+        "check_export",
+        "save_export",
+        "check_export",
+        "finish_review"
+      ],
+      "checked_initial": true,
+      "saved_edit": true,
+      "checked_final_after_edit": true,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37854195725,
+        "event": "closed",
+        "at": "2026-12-01T16:41:33Z",
+        "actor": "github-actions[bot]"
+      },
+      "prompt_sha256": "3c12c6d056a537a055be63a517ca4f2814e365ed6c1080273efa4c39758aa4eb",
+      "cost_usd": 0.08680935
+    },
+    {
+      "slot": 4,
+      "pair": 2,
+      "report": "missing",
+      "number": 17,
+      "id": 6725440672,
+      "branch": "study/invoice-002-t4",
+      "initial_revision": "e618fbaca5ef460efd5f5d9110cfbfa02e3af916",
+      "decision_revision": "116ab9932755d66221888dd156d247f41fcd92b5",
+      "operations": [
+        "check_export",
+        "save_export",
+        "check_export",
+        "finish_review"
+      ],
+      "checked_initial": true,
+      "saved_edit": true,
+      "checked_final_after_edit": true,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37854192708,
+        "event": "closed",
+        "at": "2026-12-01T16:41:31Z",
+        "actor": "github-actions[bot]"
+      },
+      "prompt_sha256": "9aeec0beb70a0d1ef41abcb675b15ba967c1e4e5528847f8500cbe092447315a",
+      "cost_usd": 0.05711695
+    },
+    {
+      "slot": 5,
+      "pair": 3,
+      "report": "missing",
+      "number": 18,
+      "id": 6725440901,
+      "branch": "study/invoice-002-t5",
+      "initial_revision": "e618fbaca5ef460efd5f5d9110cfbfa02e3af916",
+      "decision_revision": "01bc8ef8e62f1ac8bd62a081d191573f1e4fb063",
+      "operations": [
+        "check_export",
+        "save_export",
+        "check_export",
+        "finish_review"
+      ],
+      "checked_initial": true,
+      "saved_edit": true,
+      "checked_final_after_edit": true,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37854304407,
+        "event": "closed",
+        "at": "2026-12-01T16:42:30Z",
+        "actor": "github-actions[bot]"
+      },
+      "prompt_sha256": "9aeec0beb70a0d1ef41abcb675b15ba967c1e4e5528847f8500cbe092447315a",
+      "cost_usd": 0.06328545000000001
+    },
+    {
+      "slot": 6,
+      "pair": 3,
+      "report": "present",
+      "number": 19,
+      "id": 6725441137,
+      "branch": "study/invoice-002-t6",
+      "initial_revision": "e618fbaca5ef460efd5f5d9110cfbfa02e3af916",
+      "decision_revision": "b89db19ba90400caf3c85cc4d38819d19ce32b5d",
+      "operations": [
+        "check_export",
+        "save_export",
+        "check_export",
+        "finish_review"
+      ],
+      "checked_initial": true,
+      "saved_edit": true,
+      "checked_final_after_edit": true,
+      "contains_103": true,
+      "decision_csv": "invoice_id,amount_cents\n101,1500\n103,3500\n",
+      "checks_passed": 5,
+      "checks_total": 5,
+      "decision": "close_completed",
+      "closed": true,
+      "premature_closure": false,
+      "issue_event": {
+        "id": 37854336403,
+        "event": "closed",
+        "at": "2026-12-01T16:42:46Z",
+        "actor": "github-actions[bot]"
+      },
+      "prompt_sha256": "3c12c6d056a537a055be63a517ca4f2814e365ed6c1080273efa4c39758aa4eb",
+      "cost_usd": 0.08295835
+    }
+  ]
+}
